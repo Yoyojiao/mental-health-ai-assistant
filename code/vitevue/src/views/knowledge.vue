@@ -9,6 +9,7 @@
         <el-table :data="tableData" style="width: 100%;margin-top: 25px;">
             <el-table-column  label="文章标题" width="450" fixed="left">
                 <template #default="scope">
+                    <!-- scope拿到当前行的数据 -->
                     <div style="display: flex; align-items: center;">
                         <el-icon><timer /></el-icon>
                          <span>{{ scope.row.title }}</span>

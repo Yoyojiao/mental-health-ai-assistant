@@ -460,11 +460,18 @@ const handleSessionClick = (session) =>{
 }
 //删除会话
 const handleDeleteSession = (sessionId) =>{
+  
     deleteSession(sessionId).then(res =>{
         ElMessage.success('删除会话成功')
         //删除会话列表中的会话
         getSessionPage()
     })
+    console.log('删除当前会话1',currentSession.value.sessionId)
+    console.log('删除当前会话2',sessionId)
+    if(currentSession.value.sessionId === "session_"+sessionId){
+    console.log('删除当前会话')
+   createNewSession()
+  }
 }
 //简单处理一下用户输入的内容（换行）
 const formatMessageContent = (content) =>{

@@ -7,7 +7,12 @@ const service = axios.create({
 })
 
 //请求拦截器
+//service是axios实例，用于发送请求
+//use接收两个参数，一个是成功回调，一个是失败回调
+//成功回调接收请求配置对象，返回请求配置对象
+//失败回调接收错误对象，返回错误对象
 service.interceptors.request.use(
+    //config是请求配置对象，包含请求方法、URL、请求头、请求体等信息
     (config)=>{
         //发送请求之前做什么
         const token = localStorage.getItem('token')
